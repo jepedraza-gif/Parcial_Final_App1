@@ -4,12 +4,10 @@ const userRol = document.getElementById("user-rol");
 const cerrarSesionBtn = document.getElementById("cerrarSesionBtn");
 const mensaje = document.getElementById("mensaje");
 
-// Redirigir a login si no hay token
 if (!token) {
   window.location.href = "index.html";
 }
 
-// Validar sesión con ms-auth
 const validarSesion = async () => {
   try {
     const response = await fetch("http://127.0.0.1:8001/validar-sesion", {
@@ -36,7 +34,6 @@ const validarSesion = async () => {
 
 validarSesion();
 
-// Cerrar sesión
 const logout = async () => {
   try {
     await fetch("http://127.0.0.1:8001/logout", {
@@ -56,7 +53,6 @@ const logout = async () => {
 
 cerrarSesionBtn.addEventListener("click", logout);
 
-// Botones de navegación
 document.getElementById("btnMesas").addEventListener("click", () => {
   window.location.href = "mesas.html";
 });
@@ -69,6 +65,4 @@ document.getElementById("btnProductos").addEventListener("click", () => {
   window.location.href = "productos.html";
 });
 
-document.getElementById("btnPedidos").addEventListener("click", () => {
-  window.location.href = "pedidos.html";
-});
+

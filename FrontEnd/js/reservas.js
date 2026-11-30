@@ -14,7 +14,6 @@ if (!token) {
   window.location.href = "index.html";
 }
 
-// Listar reservas
 const listarReservas = async () => {
   try {
     const response = await fetch("http://127.0.0.1:8002/reservas", {
@@ -118,7 +117,6 @@ reservaForm.addEventListener("submit", async (evt) => {
   }
 });
 
-// Editar reserva (incluye estado)
 editarReservaForm.addEventListener("submit", async (evt) => {
   evt.preventDefault();
   const id = editarReservaForm["id"].value;
@@ -156,7 +154,6 @@ editarReservaForm.addEventListener("submit", async (evt) => {
   }
 });
 
-// Cancelar reserva
 cancelarReservaForm.addEventListener("submit", async (evt) => {
   evt.preventDefault();
   const id = cancelarReservaForm["id"].value;
@@ -186,7 +183,6 @@ cancelarReservaForm.addEventListener("submit", async (evt) => {
   }
 });
 
-// Buscar reservas por fecha, cliente y estado
 buscarReservaForm.addEventListener("submit", async (evt) => {
   evt.preventDefault();
   const fecha = buscarReservaForm["fecha"].value;
@@ -224,7 +220,6 @@ buscarReservaForm.addEventListener("submit", async (evt) => {
   }
 });
 
-// Limpiar búsqueda
 btnLimpiarBusqueda.addEventListener("click", () => {
   buscarReservaForm.reset();
   mensajeBuscar.textContent = "";
