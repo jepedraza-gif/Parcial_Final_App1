@@ -1,4 +1,4 @@
-const token = sessionStorage.getItem('token');
+const token = sessionStorage.getItem("token");
 const reservasTbody = document.querySelector("#reservasTabla tbody");
 const reservaForm = document.forms["reservaForm"];
 const mensajeCrear = document.getElementById("mensajeCrear");
@@ -19,7 +19,7 @@ const listarReservas = async () => {
     const response = await fetch("http://127.0.0.1:8002/reservas", {
       method: "get",
       headers: {
-        "Authorization": "Bearer " + token,
+        Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
     });
@@ -28,7 +28,8 @@ const listarReservas = async () => {
       const reservas = await response.json();
       mostrarReservas(reservas);
     } else {
-      reservasTbody.innerHTML = "<tr><td colspan='9'>Error al cargar reservas</td></tr>";
+      reservasTbody.innerHTML =
+        "<tr><td colspan='9'>Error al cargar reservas</td></tr>";
     }
   } catch (error) {
     reservasTbody.innerHTML = "<tr><td colspan='9'>Error de conexión</td></tr>";
@@ -67,9 +68,11 @@ const mostrarReservas = (reservas) => {
       document.getElementById("nuevaFecha").value = reserva.fecha;
       document.getElementById("nuevaHora").value = reserva.hora;
       document.getElementById("nuevaMesa").value = reserva.mesa_id;
-      document.getElementById("nuevaCantidad").value = reserva.cantidad_personas;
+      document.getElementById("nuevaCantidad").value =
+        reserva.cantidad_personas;
       document.getElementById("nuevoEstado").value = reserva.estado;
-      document.getElementById("nuevasObservaciones").value = reserva.observaciones || "";
+      document.getElementById("nuevasObservaciones").value =
+        reserva.observaciones || "";
     });
     tdAcciones.appendChild(btnSeleccionar);
     tr.appendChild(tdAcciones);
@@ -95,7 +98,7 @@ reservaForm.addEventListener("submit", async (evt) => {
     const response = await fetch("http://127.0.0.1:8002/reservas", {
       method: "post",
       headers: {
-        "Authorization": "Bearer " + token,
+        Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
       body: JSON.stringify(data),
@@ -121,18 +124,24 @@ editarReservaForm.addEventListener("submit", async (evt) => {
   evt.preventDefault();
   const id = editarReservaForm["id"].value;
   const data = {};
-  if (editarReservaForm["fecha"].value) data.fecha = editarReservaForm["fecha"].value;
-  if (editarReservaForm["hora"].value) data.hora = editarReservaForm["hora"].value;
-  if (editarReservaForm["mesa_id"].value) data.mesa_id = editarReservaForm["mesa_id"].value;
-  if (editarReservaForm["cantidad_personas"].value) data.cantidad_personas = editarReservaForm["cantidad_personas"].value;
-  if (editarReservaForm["estado"].value) data.estado = editarReservaForm["estado"].value;
-  if (editarReservaForm["observaciones"].value) data.observaciones = editarReservaForm["observaciones"].value;
+  if (editarReservaForm["fecha"].value)
+    data.fecha = editarReservaForm["fecha"].value;
+  if (editarReservaForm["hora"].value)
+    data.hora = editarReservaForm["hora"].value;
+  if (editarReservaForm["mesa_id"].value)
+    data.mesa_id = editarReservaForm["mesa_id"].value;
+  if (editarReservaForm["cantidad_personas"].value)
+    data.cantidad_personas = editarReservaForm["cantidad_personas"].value;
+  if (editarReservaForm["estado"].value)
+    data.estado = editarReservaForm["estado"].value;
+  if (editarReservaForm["observaciones"].value)
+    data.observaciones = editarReservaForm["observaciones"].value;
 
   try {
     const response = await fetch(`http://127.0.0.1:8002/reservas/${id}`, {
       method: "put",
       headers: {
-        "Authorization": "Bearer " + token,
+        Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
       body: JSON.stringify(data),
@@ -162,7 +171,7 @@ cancelarReservaForm.addEventListener("submit", async (evt) => {
     const response = await fetch(`http://127.0.0.1:8002/reservas/${id}`, {
       method: "delete",
       headers: {
-        "Authorization": "Bearer " + token,
+        Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
     });
@@ -200,7 +209,7 @@ buscarReservaForm.addEventListener("submit", async (evt) => {
     const response = await fetch(url, {
       method: "get",
       headers: {
-        "Authorization": "Bearer " + token,
+        Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
     });

@@ -64,5 +64,3 @@ document.getElementById("btnReservas").addEventListener("click", () => {
 document.getElementById("btnProductos").addEventListener("click", () => {
   window.location.href = "productos.html";
 });
-
-
