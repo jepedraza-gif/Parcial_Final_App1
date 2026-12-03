@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Restaurante</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Navegación principal">
+            <a href="home.html">Inicio</a>
+            <a href="mesas.html">Mesas</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="productos.html">Productos</a>
+        </nav>
+        <h1>Gestión de pedidos</h1>
+        <p id="mensajePedidos" role="status"></p>
+
+        <section class="card">
+            <h2>Consultar pedidos</h2>
+            <form name="buscarPedidoForm">
+                <div class="form-group">
+                    <label for="buscarEstado">Filtrar por estado</label>
+                    <select id="buscarEstado" name="estado">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_preparacion">En preparación</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="pagado">Pagado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </form>
+            <table id="pedidosTabla">
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Mesa</th>
+                        <th>Estado</th>
+                        <th>Unidades</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="6">Sin pedidos para mostrar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Crear pedido</h2>
+            <form name="pedidoForm">
+                <div class="form-group">
+                    <label for="mesaPedido">Mesa</label>
+                    <select id="mesaPedido" name="mesa_id" required>
+                        <option value="">Selecciona una mesa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productoPedido">Producto</label>
+                    <select id="productoPedido" name="producto_id">
+                        <option value="">Selecciona un producto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cantidadPedido">Cantidad</label>
+                    <input type="number" id="cantidadPedido" name="cantidad" min="1" step="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <button type="button" id="agregarProductoBtn" disabled>Agregar producto</button>
+                </div>
+                <table id="productosPedidoTabla">
+                    <caption>Productos del nuevo pedido</caption>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5">Aún no has agregado productos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <template id="filaProductoPedido">
+                    <tr>
+                        <td class="nombre-producto"></td>
+                        <td><input type="number" name="cantidad_detalle" aria-label="Cantidad del producto" min="1"
+                                step="1" required></td>
+                        <td class="precio-unitario"></td>
+                        <td class="subtotal-producto"></td>
+                        <td><button type="button" class="quitar-producto">Quitar producto</button></td>
+                    </tr>
+                </template>
+                <p>Cantidad total de productos: <output id="cantidadTotalNuevoPedido">0</output></p>
+                <p>Subtotal: <output id="subtotalNuevoPedido">0</output></p>
+                <p>Total: <output id="totalNuevoPedido">0</output></p>
+                <div class="form-group">
+                    <button type="submit" id="crearPedidoBtn" disabled>Registrar pedido</button>
+                </div>
+            </form>
+            <p id="mensajeCrearPedido" role="status"></p>
+        </section>
+
+        <section class="card" id="detallePedidoCard">
+            <h2>Detalle del pedido</h2>
+            <p id="resumenDetalle"></p>
+            <table id="detallesPedidoTabla">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="5">Selecciona un pedido del listado para ver sus productos.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <form name="agregarDetalleForm" hidden>
+                <div class="form-group">
+                    <label for="productoDetalle">Producto para agregar al pedido seleccionado</label>
+                    <select id="productoDetalle" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="cantidadDetalle">Cantidad</label>
+                    <input id="cantidadDetalle" type="number" min="1" step="1" value="1" required>
+                    <button type="submit">Agregar al pedido seleccionado</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Cambiar estado del pedido</h2>
+            <form name="estadoPedidoForm">
+                <div class="form-group">
+                    <label for="pedidoId">Número de pedido</label>
+                    <input type="number" id="pedidoId" name="id" min="1" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="estadoPedido">Nuevo estado</label>
+                    <select id="estadoPedido" name="estado" required>
+                        <option value="">Selecciona un estado</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_preparacion">En preparación</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="pagado">Pagado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit" id="actualizarEstadoBtn" disabled>Actualizar estado</button>
+                </div>
+            </form>
+            <p id="mensajeEstadoPedido" role="status"></p>
+        </section>
+    </main>
+    <script src="js/pedidos.js"></script>
+</body>
+
+</html>
