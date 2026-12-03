@@ -5,10 +5,10 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
 
 require __DIR__ . '/../vendor/autoload.php';
-require __DIR__ . '/../app/global/database_config.php';
+require __DIR__ . '/../App/global/database_config.php';
 
-$cors = require __DIR__.'/../app/Middlewares/cors.php';
-$pedidos_routers = require __DIR__.'/../app/Presentation/Routers/endpoints.php';
+$cors = require __DIR__.'/../App/Middlewares/cors.php';
+$pedidos_routers = require __DIR__.'/../App/Presentation/Routers/endpoints.php';
 
 $app = AppFactory::create();
 
