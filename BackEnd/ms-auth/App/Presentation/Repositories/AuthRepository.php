@@ -13,7 +13,17 @@ class AuthRepository
     {
         try {
             $body = $request->getBody()->getContents();
+            if (empty($body)) {
+                $body = file_get_contents('php://input');
+            }
             $data = json_decode($body, true);
+            if (!is_string($data['usuario'] ?? null) || trim($data['usuario']) === '' ||
+                !is_string($data['contrasena'] ?? null) || trim($data['contrasena']) === '') {
+                $response->getBody()->write(json_encode(['error' => 'Ingresa tu usuario y contraseña']));
+                return $response
+                    ->withHeader("Content-Type", "application/json")
+                    ->withStatus(400);
+            }
 
             $controller = new AuthController();
             $result = $controller->login($data);
