@@ -9,35 +9,46 @@
 </head>
 
 <body>
+    <header class="cabecera">
+        <div class="cabecera-interior"><span class="marca">Restaurante XYZ</span>
+            <nav aria-label="Navegación principal"><a href="home.html">Inicio</a>
+                <a href="mesas.html">Mesas</a>
+                <a href="reservas.html" aria-current="page">Reservas</a>
+                <a href="productos.html">Productos</a>
+                <a href="pedidos.html">Pedidos</a>
+            </nav>
+        </div>
+    </header>
     <div class="container">
-        <nav>
-            <a href="home.html">Inicio</a>
-            <a href="mesas.html">Mesas</a>
-        </nav>
-        <h1>Gestión de Reservas</h1>
+        <h1>Reservas</h1>
+        <nav class="atajos" aria-label="Secciones de Reservas"><a href="#listadoReservas">Listado</a> <a
+                href="#buscarReservasCard">Buscar</a> <a href="#crearReservaCard">Crear</a> <a
+                href="#editarReservaCard">Editar</a> <a href="#cancelarReservaCard">Cancelar</a></nav>
 
         <div class="card" id="listadoReservas">
             <h2>Listado de Reservas</h2>
-            <table id="reservasTabla">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Cliente</th>
-                        <th>Teléfono</th>
-                        <th>Personas</th>
-                        <th>Fecha</th>
-                        <th>Hora</th>
-                        <th>Mesa</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="9">Cargando reservas...</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="tabla-scroll">
+                <table id="reservasTabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Personas</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Mesa</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="9">Cargando reservas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="card" id="buscarReservasCard">
@@ -93,8 +104,10 @@
                     <input type="time" name="hora" id="horaReserva" required>
                 </div>
                 <div class="form-group">
-                    <label for="mesaReserva">Mesa ID:</label>
-                    <input type="number" name="mesa_id" id="mesaReserva" required>
+                    <label for="mesaReserva">Mesa:</label>
+                    <select name="mesa_id" id="mesaReserva" required>
+                        <option value="">Cargando mesas...</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label for="observacionesReserva">Observaciones:</label>
@@ -133,6 +146,7 @@
                 <div class="form-group">
                     <label for="nuevoEstado">Nuevo estado:</label>
                     <select name="estado" id="nuevoEstado">
+                        <option value="">Mantener estado actual</option>
                         <option value="pendiente">Pendiente</option>
                         <option value="confirmada">Confirmada</option>
                         <option value="cancelada">Cancelada</option>
@@ -154,8 +168,10 @@
             <h2>Cancelar Reserva</h2>
             <form name="cancelarReservaForm">
                 <div class="form-group">
-                    <label for="cancelarId">ID de la reserva a cancelar:</label>
-                    <input type="number" name="id" id="cancelarId" required>
+                    <label for="cancelarId">Reserva a cancelar:</label>
+                    <select name="id" id="cancelarId" required>
+                        <option value="">Cargando reservas...</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <button type="submit">Cancelar reserva</button>

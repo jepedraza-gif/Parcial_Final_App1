@@ -9,17 +9,27 @@
 </head>
 
 <body>
+  <header class="cabecera">
+    <div class="cabecera-interior"><span class="marca">Restaurante XYZ</span>
+      <nav aria-label="Navegación principal"><a href="home.html" aria-current="page">Inicio</a>
+        <a href="mesas.html">Mesas</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="productos.html">Productos</a>
+        <a href="pedidos.html">Pedidos</a>
+      </nav>
+    </div>
+  </header>
   <div class="home-container">
-    <h1>Bienvenido al Sistema de Reservas y Pedidos</h1>
+    <h1>Panel del restaurante</h1>
     <div class="user-info">
       <p><strong>Usuario:</strong> <span id="user-name"></span></p>
       <p><strong>Rol:</strong> <span id="user-rol"></span></p>
     </div>
     <div class="nav-buttons">
-      <button id="btnMesas">Mesas</button>
-      <button id="btnReservas">Reservas</button>
-      <button id="btnProductos">Productos</button>
-      <button id="btnPedidos">Pedidos</button>
+      <button id="btnMesas"><strong>Mesas</strong><span>Capacidad y disponibilidad</span></button>
+      <button id="btnReservas"><strong>Reservas</strong><span>Clientes, fechas y horarios</span></button>
+      <button id="btnProductos"><strong>Productos</strong><span>Menú, categorías y precios</span></button>
+      <button id="btnPedidos"><strong>Pedidos</strong><span>Detalle y estado de los pedidos</span></button>
     </div>
     <div class="form-group">
       <button id="cerrarSesionBtn">Cerrar sesión</button>

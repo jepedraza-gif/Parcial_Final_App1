@@ -8,9 +8,24 @@ use Exception;
 
 class ProductosController
 {
-    public function all(): array
+    public function all(array $filtros = []): array
     {
-        return Producto::with('categoria')->get()->toArray();
+        $consulta = Producto::with('categoria');
+        if (isset($filtros['categoria_id']) && $filtros['categoria_id'] !== '') {
+            $categoria = filter_var($filtros['categoria_id'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($categoria === false) {
+                throw new \InvalidArgumentException('La categoría debe ser un ID positivo');
+            }
+            $consulta->where('categoria_id', $categoria);
+        }
+        if (isset($filtros['disponible']) && $filtros['disponible'] !== '') {
+            $disponible = filter_var($filtros['disponible'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+            if ($disponible === null) {
+                throw new \InvalidArgumentException('El filtro de disponibilidad no es válido');
+            }
+            $consulta->where('disponible', $disponible);
+        }
+        return $consulta->get()->toArray();
     }
 
     public function create(array $data): Producto

@@ -1,3 +1,8 @@
+CREATE DATABASE IF NOT EXISTS `ms-auth.db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `ms-auth.db`;
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS usuarios;
+
 CREATE TABLE usuarios (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -49,3 +54,4 @@ VALUES (
         NOW(),
         NOW()
     );
+SET FOREIGN_KEY_CHECKS = 1;

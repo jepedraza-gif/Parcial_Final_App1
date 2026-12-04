@@ -9,17 +9,24 @@
 </head>
 
 <body>
+    <header class="cabecera">
+        <div class="cabecera-interior"><span class="marca">Restaurante XYZ</span>
+            <nav aria-label="Navegación principal"><a href="home.html">Inicio</a>
+                <a href="mesas.html">Mesas</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="productos.html">Productos</a>
+                <a href="pedidos.html" aria-current="page">Pedidos</a>
+            </nav>
+        </div>
+    </header>
     <main class="container">
-        <nav aria-label="Navegación principal">
-            <a href="home.html">Inicio</a>
-            <a href="mesas.html">Mesas</a>
-            <a href="reservas.html">Reservas</a>
-            <a href="productos.html">Productos</a>
-        </nav>
-        <h1>Gestión de pedidos</h1>
+        <h1>Pedidos</h1>
+        <nav class="atajos" aria-label="Secciones de Pedidos"><a href="#consultaPedidos">Listado</a> <a
+                href="#crearPedidoCard">Crear</a> <a href="#detallePedidoCard">Detalle</a> <a
+                href="#estadoPedidoCard">Cambiar estado</a></nav>
         <p id="mensajePedidos" role="status"></p>
 
-        <section class="card">
+        <section class="card" id="consultaPedidos">
             <h2>Consultar pedidos</h2>
             <form name="buscarPedidoForm">
                 <div class="form-group">
@@ -34,26 +41,28 @@
                     </select>
                 </div>
             </form>
-            <table id="pedidosTabla">
-                <thead>
-                    <tr>
-                        <th>Pedido</th>
-                        <th>Mesa</th>
-                        <th>Estado</th>
-                        <th>Unidades</th>
-                        <th>Total</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="6">Sin pedidos para mostrar.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="tabla-scroll">
+                <table id="pedidosTabla">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Mesa</th>
+                            <th>Estado</th>
+                            <th>Unidades</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6">Sin pedidos para mostrar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
-        <section class="card">
+        <section class="card" id="crearPedidoCard">
             <h2>Crear pedido</h2>
             <form name="pedidoForm">
                 <div class="form-group">
@@ -75,23 +84,25 @@
                 <div class="form-group">
                     <button type="button" id="agregarProductoBtn" disabled>Agregar producto</button>
                 </div>
-                <table id="productosPedidoTabla">
-                    <caption>Productos del nuevo pedido</caption>
-                    <thead>
-                        <tr>
-                            <th>Producto</th>
-                            <th>Cantidad</th>
-                            <th>Precio unitario</th>
-                            <th>Subtotal</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="5">Aún no has agregado productos.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="tabla-scroll">
+                    <table id="productosPedidoTabla">
+                        <caption>Productos del nuevo pedido</caption>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio unitario</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5">Aún no has agregado productos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
                 <template id="filaProductoPedido">
                     <tr>
                         <td class="nombre-producto"></td>
@@ -115,22 +126,24 @@
         <section class="card" id="detallePedidoCard">
             <h2>Detalle del pedido</h2>
             <p id="resumenDetalle"></p>
-            <table id="detallesPedidoTabla">
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Cantidad</th>
-                        <th>Precio unitario</th>
-                        <th>Subtotal</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="5">Selecciona un pedido del listado para ver sus productos.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="tabla-scroll">
+                <table id="detallesPedidoTabla">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5">Selecciona un pedido del listado para ver sus productos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
             <form name="agregarDetalleForm" hidden>
                 <div class="form-group">
                     <label for="productoDetalle">Producto para agregar al pedido seleccionado</label>
@@ -144,7 +157,7 @@
             </form>
         </section>
 
-        <section class="card">
+        <section class="card" id="estadoPedidoCard">
             <h2>Cambiar estado del pedido</h2>
             <form name="estadoPedidoForm">
                 <div class="form-group">

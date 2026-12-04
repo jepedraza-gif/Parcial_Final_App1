@@ -117,6 +117,9 @@ class ReservasController
         if (isset($data['observaciones'])) $reserva->observaciones = $data['observaciones'];
         if (isset($data['mesa_id'])) $reserva->mesa_id = (int)$data['mesa_id'];
 
+        if ($reserva->estado === 'cancelada' && $reserva->isDirty('estado')) {
+            return $this->guardarCancelacion($reserva);
+        }
         $reserva->save();
         return $reserva;
     }
@@ -125,7 +128,17 @@ class ReservasController
     {
         $reserva = Reserva::findOrFail($id);
         $reserva->estado = 'cancelada';
-        $reserva->save();
-        return $reserva;
+        return $this->guardarCancelacion($reserva);
+    }
+
+    private function guardarCancelacion(Reserva $reserva): Reserva
+    {
+        $actualizadas = Reserva::whereKey($reserva->id)
+            ->where('estado', 'pendiente')
+            ->update($reserva->getDirty() + ['estado' => 'cancelada']);
+        if (!$actualizadas) {
+            throw new Exception('Solo se pueden cancelar reservas pendientes', 1);
+        }
+        return $reserva->refresh();
     }
 }

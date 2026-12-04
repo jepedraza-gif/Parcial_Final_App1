@@ -9,31 +9,42 @@
 </head>
 
 <body>
+    <header class="cabecera">
+        <div class="cabecera-interior"><span class="marca">Restaurante XYZ</span>
+            <nav aria-label="Navegación principal"><a href="home.html">Inicio</a>
+                <a href="mesas.html" aria-current="page">Mesas</a>
+                <a href="reservas.html">Reservas</a>
+                <a href="productos.html">Productos</a>
+                <a href="pedidos.html">Pedidos</a>
+            </nav>
+        </div>
+    </header>
     <div class="container">
-        <nav>
-            <a href="home.html">Inicio</a>
-            <a href="reservas.html">Reservas</a>
-        </nav>
-        <h1>Gestión de Mesas</h1>
+        <h1>Mesas</h1>
+        <nav class="atajos" aria-label="Secciones de Mesas"><a href="#listadoMesas">Listado</a> <a
+                href="#crearMesaCard">Crear</a> <a href="#editarMesaCard">Editar</a> <a
+                href="#cambiarEstadoCard">Cambiar estado</a></nav>
 
         <div class="card" id="listadoMesas">
             <h2>Listado de Mesas</h2>
-            <table id="mesasTabla">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Número</th>
-                        <th>Capacidad</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="5">Cargando mesas...</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="tabla-scroll">
+                <table id="mesasTabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Número</th>
+                            <th>Capacidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5">Cargando mesas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="card" id="crearMesaCard">

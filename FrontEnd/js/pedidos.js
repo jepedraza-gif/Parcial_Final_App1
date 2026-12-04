@@ -165,9 +165,12 @@ async function listarPedidos() {
     ]) {
       fila.insertCell().textContent = valor;
     }
-    fila
-      .insertCell()
-      .append(boton("Ver detalle", () => mostrarDetalle(pedido.id)));
+    fila.insertCell().append(
+      boton("Ver detalle", async () => {
+        await mostrarDetalle(pedido.id);
+        porId("detallePedidoCard").scrollIntoView({ block: "start" });
+      }),
+    );
   }
 }
 

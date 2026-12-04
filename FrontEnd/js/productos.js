@@ -14,6 +14,8 @@ const mensajeEliminarCategoria = document.getElementById(
 );
 
 const productoForm = document.forms["productoForm"];
+const selectorCategoria = document.getElementById("categoriaProducto");
+const filtroCategoria = document.getElementById("buscarCategoriaId");
 const mensajeCrearProducto = document.getElementById("mensajeCrearProducto");
 const editarProductoForm = document.forms["editarProductoForm"];
 const mensajeEditarProducto = document.getElementById("mensajeEditarProducto");
@@ -46,16 +48,40 @@ const listarCategorias = async () => {
       const categorias = await response.json();
       mostrarCategorias(categorias);
     } else {
+      selectorCategoria.replaceChildren(
+        new Option("No se pudieron cargar las categorías", ""),
+      );
       categoriasTbody.innerHTML =
         "<tr><td colspan='4'>Error al cargar categorías</td></tr>";
     }
   } catch (error) {
+    selectorCategoria.replaceChildren(
+      new Option("Error de conexión al cargar categorías", ""),
+    );
     categoriasTbody.innerHTML =
       "<tr><td colspan='4'>Error de conexión</td></tr>";
   }
 };
 
+function llenarCategorias(selector, categorias, etiquetaInicial) {
+  const seleccion = selector.value;
+  selector.replaceChildren(new Option(etiquetaInicial, ""));
+  for (const categoria of categorias) {
+    const opcion = new Option(categoria.nombre, categoria.id);
+    opcion.selected = String(categoria.id) === seleccion;
+    selector.add(opcion);
+  }
+}
+
 const mostrarCategorias = (categorias) => {
+  llenarCategorias(
+    selectorCategoria,
+    categorias,
+    categorias.length
+      ? "Selecciona una categoría"
+      : "Primero crea una categoría",
+  );
+  llenarCategorias(filtroCategoria, categorias, "Todas las categorías");
   categoriasTbody.innerHTML = "";
   categorias.forEach((categoria) => {
     const tr = document.createElement("tr");
@@ -228,6 +254,10 @@ const listarProductos = async () => {
 
 const mostrarProductos = (productos) => {
   productosTbody.innerHTML = "";
+  if (productos.length === 0) {
+    productosTbody.innerHTML =
+      "<tr><td colspan='6'>No se encontraron productos.</td></tr>";
+  }
   productos.forEach((producto) => {
     const tr = document.createElement("tr");
 

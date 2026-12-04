@@ -5,13 +5,45 @@ const mensajeCrear = document.getElementById("mensajeCrear");
 const editarReservaForm = document.forms["editarReservaForm"];
 const mensajeEditar = document.getElementById("mensajeEditar");
 const cancelarReservaForm = document.forms["cancelarReservaForm"];
+const selectorCancelar = document.getElementById("cancelarId");
 const mensajeCancelar = document.getElementById("mensajeCancelar");
 const buscarReservaForm = document.forms["buscarReservaForm"];
 const btnLimpiarBusqueda = document.getElementById("btnLimpiarBusqueda");
 const mensajeBuscar = document.getElementById("mensajeBuscar");
 
+async function cargarMesas() {
+  const selector = reservaForm.elements.mesa_id;
+  try {
+    const respuesta = await fetch("http://127.0.0.1:8002/mesas", {
+      headers: { Authorization: "Bearer " + token },
+    });
+    if (!respuesta.ok) throw new Error();
+    const mesas = await respuesta.json();
+    selector.options[0].textContent = mesas.length
+      ? "Selecciona una mesa"
+      : "No hay mesas registradas";
+    for (const mesa of mesas) {
+      const opcion = document.createElement("option");
+      opcion.value = mesa.id;
+      opcion.textContent =
+        mesa.numero +
+        " · " +
+        mesa.capacidad +
+        " personas · " +
+        mesa.estado.replaceAll("_", " ");
+      opcion.disabled = mesa.estado === "fuera_servicio";
+      selector.appendChild(opcion);
+    }
+  } catch {
+    selector.options[0].textContent =
+      "No se pudieron cargar las mesas. Recarga la página.";
+  }
+}
+
 if (!token) {
   window.location.href = "index.html";
+} else {
+  cargarMesas();
 }
 
 const listarReservas = async () => {
@@ -27,11 +59,39 @@ const listarReservas = async () => {
     if (response.status === 200) {
       const reservas = await response.json();
       mostrarReservas(reservas);
+      const pendientes = reservas.filter((r) => r.estado === "pendiente");
+      selectorCancelar.replaceChildren(
+        new Option(
+          pendientes.length
+            ? "Selecciona una reserva pendiente"
+            : "No hay reservas pendientes",
+          "",
+        ),
+      );
+      for (const r of pendientes) {
+        const texto =
+          r.nombre_cliente +
+          " · " +
+          r.fecha +
+          " " +
+          r.hora +
+          " · Mesa: " +
+          (r.mesa?.numero ?? r.mesa_id) +
+          " · #" +
+          r.id;
+        selectorCancelar.add(new Option(texto, r.id));
+      }
     } else {
+      selectorCancelar.replaceChildren(
+        new Option("No se pudieron cargar las reservas", ""),
+      );
       reservasTbody.innerHTML =
         "<tr><td colspan='9'>Error al cargar reservas</td></tr>";
     }
   } catch (error) {
+    selectorCancelar.replaceChildren(
+      new Option("Error de conexión al cargar las reservas", ""),
+    );
     reservasTbody.innerHTML = "<tr><td colspan='9'>Error de conexión</td></tr>";
   }
 };
@@ -70,7 +130,10 @@ const mostrarReservas = (reservas) => {
       document.getElementById("nuevaMesa").value = reserva.mesa_id;
       document.getElementById("nuevaCantidad").value =
         reserva.cantidad_personas;
-      document.getElementById("nuevoEstado").value = reserva.estado;
+      const estado = document.getElementById("nuevoEstado");
+      estado.value = reserva.estado;
+      estado.querySelector('[value="cancelada"]').disabled =
+        reserva.estado !== "pendiente";
       document.getElementById("nuevasObservaciones").value =
         reserva.observaciones || "";
     });
@@ -165,7 +228,7 @@ editarReservaForm.addEventListener("submit", async (evt) => {
 
 cancelarReservaForm.addEventListener("submit", async (evt) => {
   evt.preventDefault();
-  const id = cancelarReservaForm["id"].value;
+  const id = selectorCancelar.value;
 
   try {
     const response = await fetch(`http://127.0.0.1:8002/reservas/${id}`, {

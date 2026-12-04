@@ -12,8 +12,13 @@ class ProductoRepository
 {
     public function all(Request $request, Response $response): Response
     {
-        $productos = Producto::with('categoria')->get();
-        $response->getBody()->write($productos->toJson());
+        try {
+            $productos = (new ProductosController())->all($request->getQueryParams());
+            $response->getBody()->write(json_encode($productos));
+        } catch (\InvalidArgumentException $error) {
+            $response->getBody()->write(json_encode(['error' => $error->getMessage()]));
+            $response = $response->withStatus(400);
+        }
         return $response->withHeader("Content-Type", "application/json");
     }
 
