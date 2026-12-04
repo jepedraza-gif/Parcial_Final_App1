@@ -1,4 +1,2 @@
-**/vendor/
 vendor/
-vendor/**
-/Restaurante-PHP80-USB.zip
+composer.lock
