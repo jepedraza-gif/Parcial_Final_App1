@@ -69,7 +69,7 @@
             <form name="editarCategoriaForm">
                 <div class="form-group">
                     <label for="categoriaId">ID de la categoría:</label>
-                    <input type="number" name="id" id="categoriaId" required>
+                    <input type="number" name="id" id="categoriaId" min="1"required>
                 </div>
                 <div class="form-group">
                     <label for="nuevoNombreCategoria">Nuevo nombre:</label>
@@ -91,7 +91,7 @@
             <form name="eliminarCategoriaForm">
                 <div class="form-group">
                     <label for="eliminarCategoriaId">ID de la categoría a eliminar:</label>
-                    <input type="number" name="id" id="eliminarCategoriaId" required>
+                    <input type="number" name="id" id="eliminarCategoriaId" min="1" required>
                 </div>
                 <div class="form-group">
                     <button type="submit">Eliminar categoría</button>
@@ -136,7 +136,7 @@
                 </div>
                 <div class="form-group">
                     <label for="precioProducto">Precio:</label>
-                    <input type="number" name="precio" id="precioProducto" min="0.01" step="0.01" required>
+                    <input type="number" name="precio" id="precioProducto" min="1000" step="0.01" required>
                 </div>
                 <div class="form-group">
                     <label for="categoriaProducto">Categoría:</label>
@@ -163,7 +163,7 @@
             <form name="editarProductoForm">
                 <div class="form-group">
                     <label for="productoId">ID del producto:</label>
-                    <input type="number" name="id" id="productoId" required>
+                    <input type="number" name="id" id="productoId" min="1"required>
                 </div>
                 <div class="form-group">
                     <label for="nuevoNombreProducto">Nuevo nombre:</label>
@@ -200,7 +200,7 @@
             <form name="eliminarProductoForm">
                 <div class="form-group">
                     <label for="eliminarProductoId">ID del producto a eliminar:</label>
-                    <input type="number" name="id" id="eliminarProductoId" required>
+                    <input type="number" name="id" id="eliminarProductoId" min="1"required>
                 </div>
                 <div class="form-group">
                     <button type="submit">Eliminar producto</button>

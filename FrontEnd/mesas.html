@@ -52,7 +52,7 @@
             <form name="crearMesaForm">
                 <div class="form-group">
                     <label for="numeroMesa">Número o nombre:</label>
-                    <input type="text" name="numero" id="numeroMesa" required>
+                    <input type="text" name="numero" id="numeroMesa" min="1" required>
                 </div>
                 <div class="form-group">
                     <label for="capacidadMesa">Capacidad máxima:</label>
@@ -79,7 +79,7 @@
             <form name="editarMesaForm">
                 <div class="form-group">
                     <label for="mesaIdEditar">ID de la mesa:</label>
-                    <input type="number" name="id" id="mesaIdEditar" required>
+                    <input type="number" name="id" id="mesaIdEditar" min="1" required>
                 </div>
                 <div class="form-group">
                     <label for="nuevaCapacidad">Nueva capacidad:</label>
@@ -97,7 +97,7 @@
             <form name="cambiarEstadoForm">
                 <div class="form-group">
                     <label for="mesaIdEstado">ID de la mesa:</label>
-                    <input type="number" name="id" id="mesaIdEstado" required>
+                    <input type="number" name="id" id="mesaIdEstado" min="1" required>
                 </div>
                 <div class="form-group">
                     <label for="nuevoEstado">Nuevo estado:</label>
