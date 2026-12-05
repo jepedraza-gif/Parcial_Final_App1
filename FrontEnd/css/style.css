@@ -72,6 +72,9 @@ nav a {
 .cabecera a[aria-current] {
   background: #426252;
 }
+.cabecera a[aria-current] {
+  box-shadow: inset 0 -2px #ead7af;
+}
 .container,
 .home-container {
   padding: 36px 0 60px;
@@ -85,6 +88,8 @@ h3,
   line-height: 1.15;
 }
 h1 {
+  color: var(--verde);
+  letter-spacing: -0.025em;
   font-size: clamp(34px, 5vw, 54px);
   margin: 0 0 18px;
 }
@@ -111,6 +116,7 @@ h3 {
   background: var(--papel);
   border: 1px solid var(--linea);
   border-radius: 9px;
+  box-shadow: 0 3px 12px rgb(48 43 31 / 5%);
 }
 .card {
   padding: clamp(16px, 3vw, 28px);
@@ -182,6 +188,7 @@ button:disabled {
   overflow-x: auto;
 }
 table {
+  font-variant-numeric: tabular-nums;
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
@@ -198,6 +205,7 @@ th {
   font-size: 13px;
 }
 td a {
+  text-underline-offset: 3px;
   color: var(--arcilla);
   margin-right: 8px;
 }
@@ -222,6 +230,18 @@ caption {
 .error:not(:empty),
 .success:not(:empty) {
   margin-top: 12px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid currentColor;
+  border-radius: 4px;
+}
+.error:not(:empty) {
+  background: #fbefe9;
+}
+.success:not(:empty) {
+  background: #edf4eb;
+}
+tbody tr:nth-child(even) {
+  background: #f7f6ef;
 }
 .acceso {
   min-height: 100vh;
@@ -271,6 +291,7 @@ caption {
 }
 .nav-buttons strong {
   font-size: 28px;
+  color: var(--verde);
 }
 .nav-buttons span {
   color: #545c50;
@@ -291,7 +312,7 @@ caption {
     gap: 10px;
   }
   .cabecera nav a {
-    padding: 5px 7px;
+    padding: 8px;
     font-size: 14px;
   }
   .nav-buttons,
